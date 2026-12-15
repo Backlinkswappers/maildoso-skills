@@ -5,12 +5,22 @@ license: MIT
 compatibility: Requires the Maildoso MCP server (https://mcp.maildoso.com/mcp) connected in the AI client.
 metadata:
   author: Maildoso
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Maildoso domain buyer
 
 Help the user pick sending domains that look like their brand, check them, and register them in Maildoso. Registering a domain uses the user's plan, so nothing is registered without the user's explicit yes on the final list.
+
+**Run it when** the user wants new sending domains, domain name ideas for cold email, or to register or connect domains in Maildoso.
+
+**It returns** a table of checked names (availability, provider eligibility, redirect), then the result of each registration and the domains' setup status.
+
+## Safety rules
+
+- Before any tool call that changes account data, show the exact list of changes (what, where, how many) and wait for the user's explicit yes. A yes covers only the list you showed.
+- If a write call returns an error or times out, read the current state again before doing anything else; part of the operation may already have happened. Never resend the whole request blindly; send only what is still missing, after a new confirmation.
+- Never ask for passwords, API keys or tokens in the chat, and never print them. Tool responses can contain mailbox credentials; leave them out of every answer and table.
 
 ## Before you start
 
@@ -26,7 +36,7 @@ Ask for:
 
 ## Step 2. Check the limit
 
-Call `get_user_stats` and report the remaining purchase slots as `max(0, domains.total - domains.in_use)`. If the user wants more domains than the plan has free, say so before generating names. External domains use a separate limit for inactive domains; do not apply the purchase quota to them.
+Call `get_user_stats` and report the remaining purchase slots as `max(0, domains.total - domains.in_use)`. If the user wants more domains than the plan has free, say so before generating names. Domains connected from another registrar do not count toward the plan's domain limit ([bring your own domains](https://help.maildoso.ai/en/articles/14166520-bring-your-own-domains-connecting-domains-you-already-own-godaddy-squarespace-spaceship-cloudflare)); do not apply the purchase quota to them.
 
 ## Step 3. Generate and search names
 
@@ -56,4 +66,13 @@ If the user wants to use a domain they bought elsewhere:
 2. Call `create_external_domains` with `domains` and `providers` in matching order (`maildoso` or `google`) and any confirmed `redirect_to` values. Report failures from `results`; success starts setup or indicates that a domain is already configured.
 3. For domains being set up, call `list_user_domains` with the successful IDs to read each domain's `name_servers` and status. If `name_servers` is empty, say they are pending and check again later. Once assigned, show the exact nameservers per domain, ask the user to set them at their registrar within 24 hours, and use `list_user_domains` to check for `ACTIVE`.
 
+If a registration call returns an error or times out, call `list_user_domains` with the requested names before anything else: some domains may already be registered. Report what exists, and offer to register only the missing names after a new confirmation.
+
 Do not quote prices; send the user to https://maildoso.ai/pricing.
+
+## Sources
+
+- [Setting up domains and mailboxes](https://help.maildoso.ai/en/articles/14166643-setting-up-domains-and-mailboxes)
+- [Bring your own domains](https://help.maildoso.ai/en/articles/14166520-bring-your-own-domains-connecting-domains-you-already-own-godaddy-squarespace-spaceship-cloudflare)
+- [Domain status glossary](https://help.maildoso.ai/en/articles/16431127-domain-status-glossary-what-your-domain-s-status-means)
+- [Maildoso MCP setup guide](https://help.maildoso.ai/en/articles/16306972-ai-integrations-use-maildoso-in-chatgpt-claude-claude-code-codex-or-cursor-mcp-server-and-api)
