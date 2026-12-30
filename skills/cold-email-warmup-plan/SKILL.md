@@ -4,7 +4,7 @@ description: Build a day-by-day warm-up and launch schedule for new cold email m
 license: MIT
 metadata:
   author: Maildoso
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Cold email warm-up plan
@@ -36,7 +36,7 @@ All numbers below are Maildoso's published recommendations for Maildoso mailboxe
 
 - **Length:** at least 14 days before cold campaigns for new mailboxes (a requirement in the [Terms of Service](https://maildoso.ai/resources/terms-of-service)). Mailboxes recreated on an already warmed domain need 3–5 days ([burned or low-reputation mailboxes](https://help.maildoso.ai/en/articles/15849916-mailboxes-or-domains-show-as-burned-blacklisted-or-low-reputation-what-it-means-how-we-help-and-refunds)). New mailboxes on Maildoso pre-warmed domains may start cold campaigns on the day they are created, and must stay in warm-up while they send.
 - **Maildoso SMTP mailboxes:** 80 warm-up emails per mailbox per day from day one in Instantly; 100 in EmailBison (its default cap is 50, so the user asks EmailBison support to raise it and turn off slow warm-up); 50 in PlusVibe; 60–80 in other tools. Turn slow ramp-up (increment per day) off. Reply rate about 45%. Keep the volume steady.
-- **Google Workspace mailboxes:** 25 warm-up emails per day, 30% reply rate, increase of 2–3 emails per day.
+- **Google Workspace mailboxes:** start at 4–5 warm-up emails per day, increase by 5 per day until 25–30, then hold. 30% reply rate.
 - **Other mailbox types:** use the warm-up tool's recommended settings for that provider.
 - Keep warm-up running after cold sending starts.
 - Write the settings in the tool's own terms and tell the user to check the exact field names in their tool.
